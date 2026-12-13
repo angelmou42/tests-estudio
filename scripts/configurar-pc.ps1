@@ -36,7 +36,8 @@ if (Test-Path $envFile) { Write-Host '  El token ya estaba guardado en este PC.'
 else {
   $sec = Read-Host 'Pega el token del bot (Developer Portal > Bot > Reset Token)' -AsSecureString
   $tok = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)).Trim()
-  if ($tok) { Set-Content -Encoding ascii -Path $envFile -Value "DISCORD_BOT_TOKEN=$tok"; icacls $envFile /inheritance:r /grant:r "$($env:USERNAME):F" | Out-Null; Write-Host '  Token guardado.' }
+  # Salto de línea LF: el bot no reconoce el token si la línea acaba en CRLF
+  if ($tok) { [IO.File]::WriteAllText($envFile, "DISCORD_BOT_TOKEN=$tok`n", (New-Object Text.UTF8Encoding $false)); icacls $envFile /inheritance:r /grant:r "$($env:USERNAME):F" | Out-Null; Write-Host '  Token guardado.' }
 }
 $accessFile = Join-Path $dir 'access.json'
 if (Test-Path $accessFile) { Write-Host '  La lista de acceso ya existía.' }
@@ -44,7 +45,9 @@ else {
   $ids = Read-Host 'IDs de Discord que pueden usar el bot, separados por comas (están en access.json del otro PC)'
   $list = @($ids -split '[,; ]+' | Where-Object { $_ -match '^\d{15,22}$' })
   if ($list.Count) {
-    [ordered]@{ dmPolicy='allowlist'; allowFrom=$list; groups=@{}; pending=@{} } | ConvertTo-Json | Set-Content -Encoding utf8 $accessFile
+    # Sin BOM: el bot no puede leer el JSON si empieza con BOM
+    $json = [ordered]@{ dmPolicy='allowlist'; allowFrom=$list; groups=@{}; pending=@{} } | ConvertTo-Json
+    [IO.File]::WriteAllText($accessFile, $json, (New-Object Text.UTF8Encoding $false))
     Write-Host "  Acceso limitado a $($list.Count) persona(s)."
   } else { Write-Host '  Sin IDs: el bot pedirá código de emparejamiento (/discord:access pair).' -ForegroundColor Yellow }
 }
