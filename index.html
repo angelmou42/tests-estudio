@@ -4,68 +4,98 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tests de estudio</title>
-<meta name="description" content="Tests de autoevaluación por temas, con preguntas tipo test y cortas.">
+<meta name="description" content="Tests de autoevaluación por temas, con preguntas tipo test y cortas, y tu progreso por bloques.">
+<meta name="theme-color" content="#F2F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131817" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2323406A'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23F2F3EE'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/public-sans@5/index.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="nav">
-    <button class="link hide" id="navHome">← Temas</button>
+<header class="top">
+  <div class="wrap top-in">
+    <button class="brand" id="navHome" title="Volver a tus temas">Tests de estudio</button>
+    <span class="crumb" id="crumb"></span>
   </div>
-  <h1 id="title">Tests de estudio</h1>
-  <p id="subtitle">Tests de autoevaluación: tipo test y preguntas cortas, con la explicación de cada respuesta.</p>
 </header>
 
-<!-- ============ BIBLIOTECA ============ -->
-<section id="home" class="card">
-  <h2>Elige un tema</h2>
-  <div id="temaList"></div>
-  <div class="actions">
-    <button class="sec" id="goImport">Importar .json</button>
+<main class="wrap">
+
+<!-- ============ TEMAS ============ -->
+<section id="home" class="view">
+  <h1>Tus temas</h1>
+  <p class="lede">Elige un tema para practicar. La barra de cada tema muestra cuánto dominas de cada bloque.</p>
+  <div id="temaList" class="temas"></div>
+  <div class="tools">
+    <button class="quiet" id="goImport">Importar un tema (.json)</button>
   </div>
   <input type="file" id="importFile" accept=".json,application/json" multiple class="hide">
-  <div id="homeMsg"></div>
+  <div id="homeMsg" role="status"></div>
   <p class="small" id="storageWarn"></p>
 </section>
 
-<!-- ============ CONFIGURACIÓN DEL TEST ============ -->
-<section id="setup" class="card hide">
-  <h2>Prepara tu test</h2>
-  <label class="lbl">Tipo de preguntas</label>
-  <div class="row" id="modes"></div>
-  <label class="lbl">Bloques</label>
-  <div class="row" id="blocks"></div>
-  <label class="lbl">Número de preguntas</label>
-  <div class="row" id="counts"></div>
-  <button class="main" id="start">Empezar</button>
-  <p class="small" id="avail"></p>
+<!-- ============ PREPARAR EL TEST ============ -->
+<section id="setup" class="view hide">
+  <h1 id="setupTitle"></h1>
+  <p class="lede" id="setupDesc"></p>
+  <div class="stats" id="temaStats"></div>
+
+  <div class="group">
+    <h2>Tipo de preguntas</h2>
+    <div class="row" id="modes"></div>
+  </div>
+  <div class="group">
+    <h2>Qué preguntas</h2>
+    <div class="row" id="filters"></div>
+  </div>
+  <div class="group">
+    <div class="group-head"><h2>Bloques</h2><button class="link" id="allBlocks"></button></div>
+    <div class="blocks" id="blocks"></div>
+  </div>
+  <div class="group">
+    <h2>Cuántas preguntas</h2>
+    <div class="row" id="counts"></div>
+  </div>
+  <div class="startbar">
+    <button class="main" id="start">Empezar el test</button>
+    <span class="small" id="avail" role="status"></span>
+  </div>
+
+  <div class="history">
+    <h2>Tus últimos tests</h2>
+    <ol id="history"></ol>
+    <button class="link danger" id="resetProg">Borrar mi progreso de este tema</button>
+  </div>
 </section>
 
 <!-- ============ PREGUNTA ============ -->
-<section id="quiz" class="card hide">
+<section id="quiz" class="view hide">
   <div class="meta"><span id="pos"></span><span id="score"></span></div>
-  <div class="bar"><i id="prog"></i></div>
-  <span class="tag" id="qtag"></span>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <p class="tag" id="qtag"></p>
   <p class="q" id="qtext"></p>
   <div id="qbody"></div>
-  <div id="feedback"></div>
+  <div id="feedback" role="status"></div>
   <div class="actions" id="qactions"></div>
+  <p class="small keys" id="keys"></p>
 </section>
 
 <!-- ============ RESULTADO ============ -->
-<section id="result" class="card hide">
-  <h2>Resultado</h2>
+<section id="result" class="view hide">
+  <p class="score-label">Tu nota</p>
   <p class="big" id="final"></p>
-  <p id="finalmsg"></p>
+  <p class="lede" id="finalmsg"></p>
   <div class="actions">
-    <button class="main" id="again">Otro test</button>
+    <button class="main" id="again">Hacer otro test</button>
     <button class="sec" id="retry">Repetir solo los fallos</button>
   </div>
-  <div id="review" style="margin-top:18px"></div>
+  <div id="breakdown"></div>
+  <div id="review"></div>
 </section>
 
-</div>
+</main>
 
 <!-- Temas de la web: un archivo por tema, antes de app.js -->
 <script src="data/tema8.js"></script>

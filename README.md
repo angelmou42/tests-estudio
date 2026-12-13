@@ -10,15 +10,21 @@ Temas incluidos:
 
 ## Cómo se usa
 
-1. **Elige un tema** en la portada y pulsa **Hacer test**.
+1. **Elige un tema** en la portada. La barra de cada tema, dividida por bloques, muestra cuánto dominas de cada uno.
 2. Configura el test:
    - **Tipo de preguntas:** tipo test, preguntas cortas o mixto.
+   - **Qué preguntas:** todas, solo las que no has hecho o solo las que fallaste la última vez.
    - **Bloques** del tema que quieres repasar.
    - **Número de preguntas:** 10, 20, 40 o todas.
 3. Responde:
    - **Tipo test:** al elegir una opción ves si es correcta, cuál era la buena y una explicación.
    - **Preguntas cortas:** escribe tu respuesta y pulsa *Corregir*. Se buscan las ideas clave (sin distinguir tildes ni mayúsculas) y verás cuáles has incluido, cuáles faltan y la respuesta modelo. Si crees que tu respuesta era correcta, pulsa **«La tenía bien»**.
-4. Al final tienes la **nota sobre 10**, el **repaso de los fallos** y la opción de **repetir solo los fallos**.
+   - **Atajos de teclado:** `1`–`4` para responder, `Intro` para pasar a la siguiente y `Ctrl` + `Intro` para corregir una pregunta corta.
+4. Al final tienes:
+   - la **nota sobre 10** y el **desglose por bloques**;
+   - el **repaso de los fallos** y la opción de **repetir solo los fallos**.
+
+**Tu progreso** (la última respuesta a cada pregunta y las notas de tus últimos tests) se guarda en el navegador de cada dispositivo. Se puede borrar desde la página de cada tema.
 
 Funciona en el móvil y se adapta al modo oscuro.
 
