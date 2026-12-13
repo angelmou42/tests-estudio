@@ -16,6 +16,7 @@ Esta web (GitHub Pages, repo `angelmou42/tests-estudio`) no llama a ninguna API.
    ```
    El `id` debe ser único y no cambiar nunca.
 3. Enlázalo en `index.html` con un `<script src="data/<slug>.js"></script>` antes de `app.js`.
+   - Si modificas un archivo que ya existía (`app.js`, `styles.css` o un `data/*.js`), sube su `?v=N` en `index.html`. Si no lo haces, los navegadores pueden seguir usando la versión vieja hasta 10 minutos.
 4. Comprueba que el archivo carga sin errores: abre la web en local y mira que el tema aparece con todas sus preguntas. `app.js` descarta las preguntas mal formadas y avisa en la consola.
 5. Haz commit y `git push` a `main`. GitHub Pages se actualiza en uno o dos minutos.
    - En Windows, la shell interna de la app no ve la sesión de `gh`. Ejecuta el push en la terminal del usuario (`run_in_terminal`) con `git push`.
