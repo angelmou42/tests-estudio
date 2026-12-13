@@ -36,6 +36,18 @@ La web no usa ninguna API ni API key: los temas nuevos los crea **Claude Code** 
 
 El PDF no se sube al repositorio.
 
+### Por Discord
+
+También se le puede mandar el PDF a un bot de Discord, que solo atiende a las personas autorizadas. Una sesión de Claude Code abierta en este repositorio, en el PC que esté encendido, lo recoge, crea el tema y responde cuando ya está en la web.
+- Si el PC estaba apagado, los PDFs se recogen al volver a abrir la sesión.
+- Discord sin Nitro admite archivos de hasta 10 MB: un PDF más grande hay que comprimirlo antes.
+
+Para preparar otro PC con Windows (programas, sesión de GitHub, token del bot y lista de acceso), ejecuta en PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\configurar-pc.ps1
+```
+
 ## Exportar e importar temas
 
 - **Exportar** (en cada tema) descarga el tema como archivo `.json`, para guardarlo o pasárselo a alguien.
