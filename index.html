@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests de estudio</title>
+<meta name="description" content="Tests de autoevaluación por temas, con preguntas tipo test y cortas.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="nav">
+    <button class="link hide" id="navHome">← Temas</button>
+  </div>
+  <h1 id="title">Tests de estudio</h1>
+  <p id="subtitle">Tests de autoevaluación: tipo test y preguntas cortas, con la explicación de cada respuesta.</p>
+</header>
+
+<!-- ============ BIBLIOTECA ============ -->
+<section id="home" class="card">
+  <h2>Elige un tema</h2>
+  <div id="temaList"></div>
+  <div class="actions">
+    <button class="sec" id="goImport">Importar .json</button>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json" multiple class="hide">
+  <div id="homeMsg"></div>
+  <p class="small" id="storageWarn"></p>
+</section>
+
+<!-- ============ CONFIGURACIÓN DEL TEST ============ -->
+<section id="setup" class="card hide">
+  <h2>Prepara tu test</h2>
+  <label class="lbl">Tipo de preguntas</label>
+  <div class="row" id="modes"></div>
+  <label class="lbl">Bloques</label>
+  <div class="row" id="blocks"></div>
+  <label class="lbl">Número de preguntas</label>
+  <div class="row" id="counts"></div>
+  <button class="main" id="start">Empezar</button>
+  <p class="small" id="avail"></p>
+</section>
+
+<!-- ============ PREGUNTA ============ -->
+<section id="quiz" class="card hide">
+  <div class="meta"><span id="pos"></span><span id="score"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <span class="tag" id="qtag"></span>
+  <p class="q" id="qtext"></p>
+  <div id="qbody"></div>
+  <div id="feedback"></div>
+  <div class="actions" id="qactions"></div>
+</section>
+
+<!-- ============ RESULTADO ============ -->
+<section id="result" class="card hide">
+  <h2>Resultado</h2>
+  <p class="big" id="final"></p>
+  <p id="finalmsg"></p>
+  <div class="actions">
+    <button class="main" id="again">Otro test</button>
+    <button class="sec" id="retry">Repetir solo los fallos</button>
+  </div>
+  <div id="review" style="margin-top:18px"></div>
+</section>
+
+</div>
+
+<!-- Temas de la web: un archivo por tema, antes de app.js -->
+<script src="data/tema8.js"></script>
+<script src="data/tema8-banco2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
